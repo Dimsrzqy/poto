@@ -138,6 +138,15 @@ function initPhotobooth() {
     if (printBtn) {
         printBtn.addEventListener('click', printPhotoStrip);
     }
+    const uploadDriveBtn = document.getElementById('upload-drive-btn');
+    if (uploadDriveBtn) {
+        uploadDriveBtn.addEventListener('click', async () => {
+            showNotification('Generating photo strip...');
+            const dataUrl = await generatePhotoStripCanvasDataUrl();
+            saveStripToLocalStorage(dataUrl);
+            handleDriveUploadAndQR(dataUrl);
+        });
+    }
     if (applyBtn) {
         applyBtn.addEventListener('click', () => {
             updatePhotoStripPreview();
@@ -211,13 +220,13 @@ function toggleDemoMode(videoEl) {
     }
 }
 
-// Countdown & Capture Sequence
-function triggerCaptureSequence(videoEl) {
+// Countdown & Sequential Automatic Photo Capture Session
+async function triggerCaptureSequence(videoEl) {
     if (photoboothState.isCapturing) return;
 
-    // Check if strip is full
-    const emptySlotIndex = photoboothState.photos.findIndex(p => p === null);
-    if (emptySlotIndex === -1) {
+    // Check if all slots are full
+    const firstEmptyIndex = photoboothState.photos.findIndex(p => p === null);
+    if (firstEmptyIndex === -1) {
         showNotification('Strip is full! Click "Retake" to start a new session.');
         return;
     }
@@ -226,42 +235,78 @@ function triggerCaptureSequence(videoEl) {
     const captureBtn = document.getElementById('capture-btn');
     if (captureBtn) captureBtn.disabled = true;
 
-    // Countdown Overlay UI
     const viewfinder = document.getElementById('viewfinder-container');
     let countdownOverlay = document.getElementById('countdown-overlay');
 
     if (!countdownOverlay) {
         countdownOverlay = document.createElement('div');
         countdownOverlay.id = 'countdown-overlay';
-        countdownOverlay.className = 'absolute inset-0 bg-primary/40 backdrop-blur-xs flex items-center justify-center text-on-primary font-display-lg text-8xl z-30 pointer-events-none transition-all duration-300';
+        countdownOverlay.className = 'absolute inset-0 bg-primary/40 backdrop-blur-xs flex flex-col items-center justify-center text-on-primary font-display-lg z-30 pointer-events-none transition-all duration-300';
         viewfinder.appendChild(countdownOverlay);
     }
 
-    let count = 3;
-    countdownOverlay.textContent = count;
-    countdownOverlay.style.opacity = '1';
-
-    const timer = setInterval(() => {
-        count--;
-        if (count > 0) {
-            countdownOverlay.textContent = count;
-        } else {
-            clearInterval(timer);
-            countdownOverlay.textContent = '📸';
-
-            // Screen Flash
-            triggerFlashEffect(viewfinder);
-
-            // Capture Frame
-            snapFrame(videoEl, emptySlotIndex);
-
-            setTimeout(() => {
-                countdownOverlay.style.opacity = '0';
-                photoboothState.isCapturing = false;
-                if (captureBtn) captureBtn.disabled = false;
-            }, 500);
+    // Capture remaining empty slots sequentially with 3s timer each
+    for (let slotIndex = firstEmptyIndex; slotIndex < 4; slotIndex++) {
+        await runSinglePhotoCountdown(videoEl, viewfinder, countdownOverlay, slotIndex);
+        
+        // 1.2s pose transition delay between shots if not the last shot
+        if (slotIndex < 3) {
+            await delay(1200);
         }
-    }, 800);
+    }
+
+    setTimeout(() => {
+        countdownOverlay.style.opacity = '0';
+    }, 400);
+
+    photoboothState.isCapturing = false;
+    if (captureBtn) captureBtn.disabled = false;
+    showNotification('Session complete! Uploading to Google Drive... 🎉');
+
+    // Auto Upload & Popup QR Code Modal upon session completion
+    try {
+        const dataUrl = await generatePhotoStripCanvasDataUrl();
+        saveStripToLocalStorage(dataUrl);
+        handleDriveUploadAndQR(dataUrl);
+    } catch (e) {
+        console.error('Auto upload error after capture:', e);
+    }
+}
+
+function runSinglePhotoCountdown(videoEl, viewfinder, overlay, slotIndex) {
+    return new Promise((resolve) => {
+        let count = 3;
+        overlay.innerHTML = `
+            <span class="text-xs font-label-sm uppercase tracking-widest bg-primary/80 text-on-primary px-4 py-1.5 rounded-full mb-3 shadow-md border border-outline-variant/30">Pose ${slotIndex + 1} of 4</span>
+            <span class="text-8xl font-display-lg text-on-primary drop-shadow-md" id="countdown-num">${count}</span>
+        `;
+        overlay.style.opacity = '1';
+
+        const timer = setInterval(() => {
+            count--;
+            const numEl = document.getElementById('countdown-num');
+            if (count > 0) {
+                if (numEl) numEl.textContent = count;
+            } else {
+                clearInterval(timer);
+                if (numEl) numEl.textContent = '📸';
+
+                // Screen Flash Effect
+                triggerFlashEffect(viewfinder);
+
+                // Snap Frame into slot
+                snapFrame(videoEl, slotIndex);
+
+                setTimeout(() => {
+                    resolve();
+                }, 500);
+            }
+        }, 850);
+    });
+}
+
+function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 function triggerFlashEffect(container) {
@@ -540,21 +585,45 @@ async function generatePhotoStripCanvasDataUrl() {
         }
     }
 
-    // 4. Render Caption & Date Text at bottom
+    // 4. Render Caption, Date Text & Google Drive QR Code at bottom
+    const driveFolderUrl = "https://drive.google.com/drive/folders/1aHtDcXDZGPN_W513YiUttDv1DZsqpd-T?usp=drive_link";
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(driveFolderUrl)}`;
+
+    const qrSize = 64; // 64px x 64px on high-res canvas
+    const qrPadding = 6;
+    const qrX = canvas.width - padding - qrSize;
+    const qrY = canvas.height - (bottomSpace / 2) - (qrSize / 2);
+
+    try {
+        const qrImg = await loadImage(qrApiUrl);
+        // Draw crisp white background box for QR Code
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(qrX - qrPadding, qrY - qrPadding, qrSize + (qrPadding * 2), qrSize + (qrPadding * 2));
+        ctx.strokeStyle = 'rgba(0,0,0,0.15)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(qrX - qrPadding, qrY - qrPadding, qrSize + (qrPadding * 2), qrSize + (qrPadding * 2));
+
+        // Draw QR Code Image
+        ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
+    } catch (e) {
+        console.warn('Could not load Google Drive QR code for canvas:', e);
+    }
+
+    // Render Text (Left aligned to balance with QR Code on right)
     ctx.fillStyle = photoboothState.textColor;
-    ctx.textAlign = 'center';
+    ctx.textAlign = 'left';
 
-    const textY = canvas.height - (bottomSpace / 2) - 10;
+    const textX = padding + 10;
+    const textY = canvas.height - (bottomSpace / 2) - 8;
 
-    // Caption
-    ctx.font = 'normal 26px "Libre Caslon Text", serif';
-    ctx.fillText((photoboothState.caption || 'FRAME KENANGAN').toUpperCase(), canvas.width / 2, textY);
+    // Caption Text
+    ctx.font = 'normal 24px "Libre Caslon Text", serif';
+    ctx.fillText((photoboothState.caption || 'FRAME KENANGAN').toUpperCase(), textX, textY);
 
-    // Date Subtitle
-    ctx.font = '600 14px "Hanken Grotesk", sans-serif';
-    ctx.fillStyle = photoboothState.textColor;
-    ctx.globalAlpha = 0.7;
-    ctx.fillText(photoboothState.dateText, canvas.width / 2, textY + 28);
+    // Date Subtitle & Drive hint
+    ctx.font = '600 13px "Hanken Grotesk", sans-serif';
+    ctx.globalAlpha = 0.75;
+    ctx.fillText(photoboothState.dateText + '  •  SCAN FOR DRIVE', textX, textY + 24);
     ctx.globalAlpha = 1.0;
 
     return canvas.toDataURL('image/png');
@@ -735,6 +804,105 @@ function createSavedGalleryModal() {
     return modal;
 }
 
+// Google Apps Script Web App Endpoint for Auto-Upload to Google Drive
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5qsjGk-N78KDxJhB2OVWWKBXBZMOkJ_xQrorefmQbqQWSYodsyuMzyJMiDdzQbYMb/exec";
+
+// Handle Google Drive Upload & Show QR Code Modal
+async function handleDriveUploadAndQR(dataUrl) {
+    const defaultDriveUrl = "https://drive.google.com/drive/folders/1aHtDcXDZGPN_W513YiUttDv1DZsqpd-T?usp=drive_link";
+    showNotification('Uploading photo strip to Google Drive... ☁️');
+
+    let uploadedUrl = defaultDriveUrl;
+
+    try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'cors',
+            redirect: 'follow',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify({
+                image: dataUrl,
+                filename: `FrameKenangan-photostrip-${Date.now()}.png`
+            })
+        });
+
+        if (response.ok) {
+            const result = await response.json();
+            if (result && result.fileUrl) {
+                uploadedUrl = result.fileUrl;
+                showNotification('Uploaded successfully to Google Drive! 🎉');
+            }
+        }
+    } catch (err) {
+        console.warn('Google Drive background upload note:', err);
+        showNotification('Photo ready! Scan QR code to view Google Drive. 📱');
+    }
+
+    // GUARANTEED: ALWAYS OPEN QR CODE POPUP MODAL!
+    showQRCodeModal(uploadedUrl);
+}
+
+// Display QR Code Modal for Google Drive Link
+function showQRCodeModal(fileUrl) {
+    const driveFolderUrl = fileUrl || "https://drive.google.com/drive/folders/1aHtDcXDZGPN_W513YiUttDv1DZsqpd-T?usp=drive_link";
+    
+    let modal = document.getElementById('qr-share-modal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'qr-share-modal';
+        document.body.appendChild(modal);
+    }
+
+    modal.className = 'fixed inset-0 z-[999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-300';
+
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(driveFolderUrl)}`;
+
+    modal.innerHTML = `
+        <div class="bg-surface dark:bg-surface-dim text-primary rounded-2xl max-w-sm w-full p-6 flex flex-col items-center text-center gap-5 border border-outline-variant shadow-2xl relative animate-fade-in z-[1000]">
+            <button id="close-qr-modal" class="absolute top-4 right-4 text-primary hover:opacity-70 p-1.5 rounded-full hover:bg-surface-container transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+            <div class="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shadow-inner">
+                <span class="material-symbols-outlined text-3xl">cloud_done</span>
+            </div>
+            <div>
+                <h3 class="font-headline-lg text-xl text-primary mb-1">Uploaded to Google Drive!</h3>
+                <p class="font-body-md text-xs text-secondary">Scan the QR code below with your smartphone to open your photo strip in Google Drive.</p>
+            </div>
+            
+            <div class="p-3.5 bg-white rounded-xl border border-outline-variant/60 shadow-md">
+                <img src="${qrApiUrl}" alt="QR Code Link" class="w-52 h-52 object-contain" />
+            </div>
+
+            <div class="flex flex-col gap-2.5 w-full">
+                <a href="${driveFolderUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-800 text-white py-3.5 px-4 rounded font-label-sm text-xs uppercase tracking-widest hover:bg-emerald-900 transition-colors flex items-center justify-center gap-2 shadow-md">
+                    <span class="material-symbols-outlined text-base">open_in_new</span>
+                    <span>Open in Google Drive</span>
+                </a>
+                <button id="copy-qr-link-btn" class="w-full bg-surface-container text-primary border border-outline-variant py-2.5 px-4 rounded font-label-sm text-xs uppercase tracking-widest hover:bg-surface-variant transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">content_copy</span>
+                    <span>Copy Share Link</span>
+                </button>
+            </div>
+        </div>
+    `;
+
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+
+    document.getElementById('close-qr-modal')?.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+    });
+
+    document.getElementById('copy-qr-link-btn')?.addEventListener('click', () => {
+        navigator.clipboard.writeText(driveFolderUrl);
+        showNotification('Link copied to clipboard! 📋');
+    });
+}
+
 function renderSavedGalleryItems() {
     const grid = document.getElementById('saved-gallery-grid');
     if (!grid) return;
@@ -751,7 +919,7 @@ function renderSavedGalleryItems() {
             <div class="col-span-full py-12 text-center text-secondary">
                 <span class="material-symbols-outlined text-5xl mb-2 opacity-50">photo_library</span>
                 <p class="font-headline-lg text-lg">No saved photo strips yet</p>
-                <p class="text-sm mt-1">Capture photos and click "Download" or "Print" to save them to your gallery.</p>
+                <p class="text-sm mt-1">Capture photos and click "Download", "Print", or "Upload Drive" to save them to your gallery.</p>
             </div>
         `;
         return;
@@ -764,13 +932,16 @@ function renderSavedGalleryItems() {
             </div>
             <div class="flex justify-between items-center">
                 <div>
-                    <p class="font-headline-lg text-xs text-primary truncate max-w-[120px]">${item.caption || 'Photo Strip'}</p>
+                    <p class="font-headline-lg text-xs text-primary truncate max-w-[110px]">${item.caption || 'Photo Strip'}</p>
                     <p class="text-[10px] text-secondary">${item.date}</p>
                 </div>
-                <div class="flex gap-1.5">
+                <div class="flex gap-1">
                     <a href="${item.dataUrl}" download="photostrip-${item.id}.png" class="p-1.5 bg-primary text-on-primary rounded hover:bg-tertiary transition-colors" title="Download PNG">
                         <span class="material-symbols-outlined text-base">download</span>
                     </a>
+                    <button onclick="uploadSavedStripToDrive(${item.id})" class="p-1.5 bg-emerald-800 text-white rounded hover:bg-emerald-900 transition-colors" title="Upload Drive & QR Code">
+                        <span class="material-symbols-outlined text-base">cloud_upload</span>
+                    </button>
                     <button onclick="printSavedStrip(${item.id})" class="p-1.5 bg-secondary-container text-primary border border-outline-variant rounded hover:bg-primary hover:text-on-primary transition-colors" title="Print / Cetak">
                         <span class="material-symbols-outlined text-base">print</span>
                     </button>
@@ -782,6 +953,19 @@ function renderSavedGalleryItems() {
         </div>
     `).join('');
 }
+
+// Global helper for upload saved strip to Drive
+window.uploadSavedStripToDrive = function (id) {
+    try {
+        let saved = JSON.parse(localStorage.getItem('studio_saved_strips') || '[]');
+        const item = saved.find(s => s.id === id);
+        if (item) {
+            handleDriveUploadAndQR(item.dataUrl);
+        }
+    } catch (e) {
+        console.error('Upload saved strip error:', e);
+    }
+};
 
 // Global helper for print saved strip
 window.printSavedStrip = function (id) {

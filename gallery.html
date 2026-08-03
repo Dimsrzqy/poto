@@ -244,12 +244,24 @@
                     </div>
                 </div>
 
-                <!-- Footer Text on Strip -->
-                <div class="pt-2 text-center flex flex-col gap-1">
-                    <div class="strip-caption-text font-display-lg text-sm tracking-widest uppercase truncate px-1">
-                        Frame Kenangan</div>
-                    <div class="strip-date-text font-label-sm text-[10px] tracking-wider text-secondary opacity-75">03
-                        AUG 2026</div>
+                <!-- Footer Content on Strip (Caption, Date & Google Drive QR Code) -->
+                <div class="pt-3 flex justify-between items-center border-t border-current/15 gap-2 px-1">
+                    <div class="flex flex-col text-left truncate">
+                        <div
+                            class="strip-caption-text font-display-lg text-xs md:text-sm tracking-widest uppercase truncate">
+                            Frame Kenangan</div>
+                        <div class="flex items-center gap-1.5 opacity-75 mt-0.5">
+                            <span class="strip-date-text font-label-sm text-[9px] tracking-wider">03 AUG 2026</span>
+                            <span class="text-[8px] font-label-sm uppercase tracking-tighter opacity-70">• Drive
+                                Gallery</span>
+                        </div>
+                    </div>
+                    <!-- Google Drive QR Code Badge -->
+                    <div class="w-10 h-10 p-0.5 bg-white rounded border border-black/10 shrink-0 shadow-2xs"
+                        title="Scan to open Google Drive Folder">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1aHtDcXDZGPN_W513YiUttDv1DZsqpd-T%3Fusp%3Ddrive_link"
+                            alt="Drive QR Code" class="w-full h-full object-contain" />
+                    </div>
                 </div>
             </div>
         </div>
@@ -369,21 +381,30 @@
                         <button data-filter="monochrome"
                             class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Monochrome</button>
                         <button data-filter="noir"
-                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Noir B&W</button>
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Noir
+                            B&W</button>
                         <button data-filter="warm"
-                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Warm Film</button>
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Warm
+                            Film</button>
                         <button data-filter="vintage"
                             class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Vintage</button>
                         <button data-filter="soft"
-                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Soft Glow</button>
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Soft
+                            Glow</button>
                         <button data-filter="cool"
-                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Cool Teal</button>
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Cool
+                            Teal</button>
                     </div>
                 </div>
             </div>
 
             <!-- Export Buttons -->
             <div class="pt-4 border-t border-outline-variant flex flex-col gap-3 mt-auto">
+                <button id="upload-drive-btn"
+                    class="w-full bg-emerald-800 text-white py-3.5 px-4 rounded font-label-sm text-xs uppercase tracking-widest hover:bg-emerald-900 transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer">
+                    <span class="material-symbols-outlined text-lg">cloud_upload</span>
+                    <span>Upload Drive & QR Code</span>
+                </button>
                 <button id="download-btn"
                     class="w-full bg-primary text-on-primary py-3.5 px-4 rounded font-label-sm text-xs uppercase tracking-widest hover:bg-tertiary transition-colors flex items-center justify-center gap-2 shadow-md">
                     <span class="material-symbols-outlined text-lg">download</span>
