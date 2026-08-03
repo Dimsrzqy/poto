@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FrameKenangan - Features & Customization</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Libre+Caslon+Text&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#faf9f6",
+                        "background": "#faf9f6",
+                        "secondary-fixed-dim": "#c9c6c2",
+                        "tertiary-fixed-dim": "#cbc6bd",
+                        "on-primary-fixed": "#1e1b18",
+                        "primary-fixed-dim": "#cdc5c0",
+                        "surface": "#faf9f6",
+                        "surface-container-low": "#f4f3f1",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#494640",
+                        "inverse-on-surface": "#f2f1ee",
+                        "tertiary": "#171610",
+                        "on-secondary-fixed-variant": "#474743",
+                        "on-background": "#1a1c1a",
+                        "on-tertiary-fixed": "#1d1b16",
+                        "surface-tint": "#635d5a",
+                        "on-secondary-container": "#656461",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary": "#5f5e5b",
+                        "surface-variant": "#e3e2e0",
+                        "surface-container": "#efeeeb",
+                        "secondary-fixed": "#e5e2dd",
+                        "on-secondary-fixed": "#1c1c19",
+                        "on-primary-container": "#96908b",
+                        "tertiary-container": "#2c2a24",
+                        "surface-container-highest": "#e3e2e0",
+                        "outline": "#7e756f",
+                        "on-primary-fixed-variant": "#4b4642",
+                        "outline-variant": "#cfc4bd",
+                        "surface-container-high": "#e9e8e5",
+                        "secondary-container": "#e5e2dd",
+                        "inverse-primary": "#cdc5c0",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2f312f",
+                        "on-surface-variant": "#4d4540",
+                        "on-tertiary-container": "#959189",
+                        "on-surface": "#1a1c1a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#e8e2d9",
+                        "surface-dim": "#dbdad7",
+                        "on-error": "#ffffff",
+                        "primary": "#181512",
+                        "primary-fixed": "#e9e1dc",
+                        "primary-container": "#2d2926",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Hanken Grotesk"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "headline-lg-mobile": ["Libre Caslon Text"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .object-shadow {
+            box-shadow: 0 10px 30px -5px rgba(24, 21, 18, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+    <!-- TopNavBar with Glassmorphism blur effect -->
+    <nav
+        class="sticky top-0 z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-300 w-full h-20 md:h-24">
+        <div
+            class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop w-full h-full">
+            <a class="font-headline-lg text-xl md:text-headline-lg tracking-tight text-primary"
+                href="index.html">FrameKenangan</a>
+            <div class="hidden md:flex items-center gap-8 font-label-sm text-label-sm uppercase tracking-widest">
+                <a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300"
+                    href="index.html">Home</a>
+                <a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300"
+                    href="gallery.html">Gallery</a>
+                <a class="text-primary dark:text-primary-fixed border-b border-primary pb-1 opacity-70 transition-opacity"
+                    href="about.html">About</a>
+            </div>
+            <a href="gallery.html"
+                class="bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-widest px-8 py-4 hidden md:block hover:bg-primary-container transition-colors duration-300 rounded">
+                Capture Now
+            </a>
+            <button class="md:hidden text-primary p-2 focus:outline-none">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="flex-grow max-w-[1200px] w-full mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-24">
+        <header class="mb-16 md:mb-24 text-center md:text-left max-w-2xl">
+            <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-6">Curate Your Canvas
+            </h1>
+            <p class="font-body-md text-body-md text-secondary leading-relaxed">
+                Discover the bespoke customization tools available within the FrameKenangan photobooth experience.
+                Tailor every
+                detail, from subtle frame hues to editorial-grade filters, ensuring your final captures align perfectly
+                with your personal aesthetic.
+            </p>
+        </header>
+        <!-- Features Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <!-- Feature 1: Color Palette (Large Card) -->
+            <article onclick="window.location.href='gallery.html?tab=color'"
+                class="md:col-span-8 bg-surface-container-low rounded-lg p-8 object-shadow border border-surface-variant flex flex-col md:flex-row gap-8 items-center transition-colors hover:bg-surface-container cursor-pointer">
+                <div class="flex-1 w-full relative">
+                    <img class="w-full h-64 object-cover rounded shadow-sm"
+                        data-alt="A minimalist UI mockup showing a color selection palette"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBraH5AfsjaOnMzBUPB7feZv2ZRtVTjDM8ZNa_r8AD6U1poaCpCt1Kan788mxyuJ1Q3X8ACimXDhEa30NT3DLQyKqE2DoL6qjtY-Ebl8i2DvBF_-7XFcB5LuJkK9qHwmIrTeVGr2X0Ax5USLo3mrow-as80WEnavCi8h18NhnZcg5uJzNNgHBDFabR6RKmWSTZL-8HKKAePOVGwjtZxpv6kL__x2HvCNiebzyzF51cgCQw7sTTJuwGv" />
+                </div>
+                <div class="flex-1 w-full space-y-4">
+                    <span
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container mb-2">
+                        <span class="material-symbols-outlined">palette</span>
+                    </span>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Refined Palette</h3>
+                    <p class="text-secondary">Select from a curated spectrum of frame colors designed to complement skin
+                        tones and wardrobe choices. Our palette is rooted in soft, natural hues.</p>
+                    <div class="flex gap-3 pt-2">
+                        <div class="w-6 h-6 rounded-full bg-[#faf9f6] border border-outline-variant"></div>
+                        <div class="w-6 h-6 rounded-full bg-[#181512]"></div>
+                        <div class="w-6 h-6 rounded-full bg-[#e3e2e0]"></div>
+                        <div class="w-6 h-6 rounded-full bg-[#cbc6bd]"></div>
+                    </div>
+                </div>
+            </article>
+            <!-- Feature 2: Border Styles (Tall Card) -->
+            <article onclick="window.location.href='gallery.html?tab=border'"
+                class="md:col-span-4 bg-surface-container-low rounded-lg p-8 object-shadow border border-surface-variant flex flex-col gap-6 transition-colors hover:bg-surface-container cursor-pointer">
+                <div class="space-y-4">
+                    <span
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container">
+                        <span class="material-symbols-outlined">crop_square</span>
+                    </span>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Border Architecture</h3>
+                    <p class="text-secondary text-sm">Define the spatial relationship between your image and the frame.
+                        From ultra-minimalist hairlines to classic, wide-matte gallery styles.</p>
+                </div>
+                <div
+                    class="flex-grow w-full rounded border border-outline-variant bg-surface-bright p-4 flex flex-col justify-between">
+                    <div
+                        class="w-full h-1/3 border-[1px] border-tertiary border-opacity-20 flex items-center justify-center text-xs text-secondary mb-2">
+                        Minimal</div>
+                    <div
+                        class="w-full h-1/3 border-4 border-surface-container-high flex items-center justify-center text-xs text-secondary mb-2">
+                        Classic Matte</div>
+                    <div
+                        class="w-full h-1/3 border-b-8 border-t-2 border-x-2 border-primary-fixed flex items-center justify-center text-xs text-secondary">
+                        Polaroid</div>
+                </div>
+            </article>
+            <!-- Feature 3: Layout Options (Square Card) -->
+            <article onclick="window.location.href='gallery.html?layout=2x2'"
+                class="md:col-span-4 bg-surface-container-low rounded-lg p-8 object-shadow border border-surface-variant flex flex-col gap-6 transition-colors hover:bg-surface-container cursor-pointer">
+                <div class="space-y-4">
+                    <span
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container">
+                        <span class="material-symbols-outlined">view_carousel</span>
+                    </span>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Structural Layouts</h3>
+                    <p class="text-secondary text-sm">Organize multiple captures into cohesive visual narratives. Choose
+                        vertically stacked strips or structured grid arrangements.</p>
+                </div>
+                <div class="flex gap-4 h-32 justify-center items-center">
+                    <!-- Filmstrip representation -->
+                    <div
+                        class="w-12 h-28 bg-surface-bright border border-outline-variant rounded flex flex-col gap-1 p-1">
+                        <div class="bg-surface-variant flex-1 rounded-sm"></div>
+                        <div class="bg-surface-variant flex-1 rounded-sm"></div>
+                        <div class="bg-surface-variant flex-1 rounded-sm"></div>
+                    </div>
+                    <!-- Grid representation -->
+                    <div
+                        class="w-24 h-24 bg-surface-bright border border-outline-variant rounded p-1 grid grid-cols-2 gap-1">
+                        <div class="bg-surface-variant rounded-sm"></div>
+                        <div class="bg-surface-variant rounded-sm"></div>
+                        <div class="bg-surface-variant rounded-sm"></div>
+                        <div class="bg-surface-variant rounded-sm"></div>
+                    </div>
+                </div>
+            </article>
+            <!-- Feature 4: Professional Filters (Wide Card) -->
+            <article onclick="window.location.href='gallery.html?filter=noir'"
+                class="md:col-span-8 bg-surface-container-low rounded-lg p-8 object-shadow border border-surface-variant flex flex-col md:flex-row-reverse gap-8 items-center transition-colors hover:bg-surface-container cursor-pointer">
+                <div class="flex-1 w-full relative">
+                    <img class="w-full h-48 object-cover rounded shadow-sm"
+                        data-alt="Three identical portraits demonstrating photo filters"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWiajYe1WyS-qVJ5d7tRmOSQFGjwvF7dzvSNUCiB89RmNxl-HLK0715vZLOjanwa5aqNgicQW9upEl7E-ISbAIyt8G11MZr9iXEj9ZHE4a9ADT1qv044-3lpPbJDg5dE_duAbk4ukULbMIllZCDRUBabIU2G41dL9x5MeMvr04tFqPCg6zWYi6YxqnPfLcUIHnSME-mizCABSF-Yk43IHXdWApYVrk85Cnq7PfxnWgQIW55MlcEt0A" />
+                </div>
+                <div class="flex-1 w-full space-y-4">
+                    <span
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container">
+                        <span class="material-symbols-outlined">filter_vintage</span>
+                    </span>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Editorial Grading</h3>
+                    <p class="text-secondary">Apply sophisticated, studio-grade color profiles. Move beyond basic
+                        filters to achieve rich, cinematic contrast or timeless monochromatic elegance.</p>
+                    <div class="flex flex-wrap gap-2 pt-4">
+                        <span onclick="event.stopPropagation(); window.location.href='gallery.html?filter=noir'"
+                            class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold tracking-wider uppercase">Noir</span>
+                        <span onclick="event.stopPropagation(); window.location.href='gallery.html?filter=warm'"
+                            class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold tracking-wider uppercase">Sepia</span>
+                        <span onclick="event.stopPropagation(); window.location.href='gallery.html?filter=monochrome'"
+                            class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold tracking-wider uppercase">Lumina</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-surface-bright dark:bg-surface-dim border-t border-surface-variant dark:border-outline-variant w-full py-16">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop w-full gap-8">
+            <a href="index.html" class="font-headline-lg text-xl md:text-headline-lg tracking-tight text-primary">
+                FrameKenangan
+            </a>
+            <div class="flex gap-6 font-label-sm text-label-sm">
+                <a class="text-secondary-container dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors"
+                    href="about.html">Privacy & Terms</a>
+                <a class="text-secondary-container dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors"
+                    href="about.html">Features</a>
+                <a class="text-secondary-container dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors"
+                    href="gallery.html">Photobooth</a>
+            </div>
+            <div class="text-xs text-secondary uppercase tracking-widest">
+                © 2026 FRAMEKENANGAN. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+
+</html>

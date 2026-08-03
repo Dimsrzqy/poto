@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>FrameKenangan - Interactive Photobooth & Gallery</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1c1c19",
+                        "surface-variant": "#e3e2e0",
+                        "tertiary-fixed-dim": "#cbc6bd",
+                        "on-tertiary-fixed": "#1d1b16",
+                        "tertiary-container": "#2c2a24",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#e5e2dd",
+                        "on-surface": "#1a1c1a",
+                        "surface": "#faf9f6",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#cdc5c0",
+                        "error-container": "#ffdad6",
+                        "outline": "#7e756f",
+                        "primary-fixed-dim": "#cdc5c0",
+                        "primary": "#181512",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#e5e2dd",
+                        "on-secondary-container": "#656461",
+                        "surface-container-high": "#e9e8e5",
+                        "secondary": "#5f5e5b",
+                        "on-tertiary-container": "#959189",
+                        "on-secondary-fixed-variant": "#474743",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#4b4642",
+                        "primary-container": "#2d2926",
+                        "tertiary-fixed": "#e8e2d9",
+                        "surface-tint": "#635d5a",
+                        "on-background": "#1a1c1a",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#efeeeb",
+                        "on-tertiary-fixed-variant": "#494640",
+                        "secondary-fixed-dim": "#c9c6c2",
+                        "inverse-on-surface": "#f2f1ee",
+                        "surface-container-low": "#f4f3f1",
+                        "on-primary-fixed": "#1e1b18",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#96908b",
+                        "tertiary": "#171610",
+                        "background": "#faf9f6",
+                        "on-surface-variant": "#4d4540",
+                        "inverse-surface": "#2f312f",
+                        "primary-fixed": "#e9e1dc",
+                        "surface-bright": "#faf9f6",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e3e2e0",
+                        "surface-dim": "#dbdad7",
+                        "outline-variant": "#cfc4bd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Libre Caslon Text"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Libre Caslon Text"],
+                        "body-md": ["Hanken Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .object-shadow {
+            box-shadow: 0 10px 30px rgba(24, 21, 18, 0.12);
+        }
+
+        .photo-strip-preview {
+            transition: all 0.4s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen font-body-md flex flex-col overflow-x-hidden">
+    <!-- Top App Bar Navigation with Glassmorphism blur effect -->
+    <header
+        class="w-full bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30 h-20 px-4 md:px-margin-desktop shrink-0 z-40 sticky top-0 transition-all duration-300">
+        <div class="max-w-container-max mx-auto h-full flex justify-between items-center">
+            <a href="index.html"
+                class="font-headline-lg text-xl md:text-headline-lg tracking-tight text-primary">FrameKenangan</a>
+            <nav class="hidden md:flex gap-8 items-center font-label-sm text-sm uppercase tracking-widest">
+                <a class="text-secondary hover:text-primary transition-colors" href="index.html">Home</a>
+                <a class="text-primary font-bold border-b-2 border-primary pb-1" href="gallery.html">Gallery</a>
+                <a class="text-secondary hover:text-primary transition-colors" href="about.html">About</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button id="open-gallery-btn"
+                    class="flex items-center gap-2 px-3 py-2 bg-surface-container rounded border border-outline-variant hover:bg-surface-variant transition-colors text-xs font-label-sm uppercase tracking-wider shadow-xs"
+                    title="Open Saved Gallery">
+                    <span class="material-symbols-outlined text-xl text-primary">photo_library</span>
+                    <span class="hidden sm:inline">Saved Strips</span>
+                </button>
+                <button class="md:hidden text-primary p-2 focus:outline-none">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <div class="flex-1 flex flex-col lg:flex-row w-full max-w-[1400px] mx-auto p-4 md:p-8 gap-8 items-start">
+
+        <!-- Left Column: Camera Viewfinder & Controls -->
+        <main class="flex-1 w-full flex flex-col items-center gap-6">
+            <div class="w-full flex justify-between items-center px-2">
+                <div>
+                    <h2 class="font-headline-lg text-2xl text-primary">Photobooth Studio</h2>
+                    <p class="font-body-md text-xs text-secondary">Snap photos into your customizable frame strip</p>
+                </div>
+                <button id="switch-camera-btn"
+                    class="text-xs uppercase font-label-sm tracking-wider px-3 py-1.5 border border-outline-variant rounded hover:bg-surface-container transition-colors flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base">published_with_changes</span>
+                    Toggle Demo Mode
+                </button>
+            </div>
+
+            <!-- Viewfinder Box -->
+            <div id="viewfinder-container"
+                class="relative w-full max-w-[640px] aspect-[4/3] bg-surface-container-high border-2 border-primary object-shadow rounded-lg overflow-hidden flex items-center justify-center">
+                <!-- Status Badge -->
+                <div
+                    class="absolute top-4 right-4 flex items-center gap-2 z-20 bg-background/80 backdrop-blur-xs px-3 py-1 rounded-full border border-outline-variant">
+                    <div class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></div>
+                    <span id="camera-status-text"
+                        class="font-label-sm text-[11px] uppercase tracking-wider text-primary font-bold">REC • LIVE
+                        CAMERA</span>
+                </div>
+
+                <!-- Video Element -->
+                <video id="webcam-feed" class="w-full h-full object-cover transform -scale-x-100" autoplay
+                    playsinline></video>
+
+                <!-- Fallback Container (for demo/denied camera mode) -->
+                <div id="webcam-fallback"
+                    class="hidden absolute inset-0 bg-surface-container flex flex-col items-center justify-center p-6 text-center">
+                    <img class="absolute inset-0 w-full h-full object-cover opacity-60"
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80"
+                        alt="Demo preview mode" />
+                    <div
+                        class="relative z-10 bg-surface/90 backdrop-blur-md p-6 rounded-lg border border-outline-variant max-w-sm">
+                        <span class="material-symbols-outlined text-4xl text-primary mb-2">videocam_off</span>
+                        <h3 class="font-headline-lg text-lg text-primary mb-1">Camera Simulation Active</h3>
+                        <p class="text-xs text-secondary mb-4">Click capture to test the strip generator using
+                            photobooth demo snapshots.</p>
+                    </div>
+                </div>
+
+                <!-- Viewfinder Rule Lines -->
+                <div class="absolute inset-0 border border-white/30 pointer-events-none m-[8%] rounded"></div>
+
+                <!-- Shutter Trigger Button -->
+                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+                    <button id="capture-btn"
+                        class="px-8 py-3.5 bg-primary text-on-primary font-label-sm text-xs uppercase tracking-widest hover:bg-tertiary transition-all rounded-full shadow-lg flex items-center gap-2 transform active:scale-95">
+                        <span class="material-symbols-outlined text-lg">photo_camera</span>
+                        <span>Snap Photo</span>
+                    </button>
+                    <button id="retake-btn"
+                        class="px-4 py-3.5 bg-surface/90 text-primary font-label-sm text-xs uppercase tracking-widest hover:bg-surface-variant transition-all rounded-full border border-outline-variant shadow-md"
+                        title="Clear Photos">
+                        <span class="material-symbols-outlined text-lg">refresh</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Center/Right: Photo Strip Realtime Preview -->
+        <div class="w-full lg:w-auto flex flex-col items-center gap-4 shrink-0">
+            <div class="text-center">
+                <span class="font-label-sm text-xs uppercase tracking-widest text-secondary">Live Strip Preview</span>
+            </div>
+
+            <!-- Photo Strip Box -->
+            <div
+                class="photo-strip-preview bg-white text-primary p-4 border border-outline-variant object-shadow w-full max-w-[320px] flex flex-col gap-3 rounded transition-all duration-300">
+
+                <!-- Slots Container -->
+                <div class="strip-slots-grid flex flex-col gap-3 w-full">
+                    <!-- Slot 1 -->
+                    <div
+                        class="strip-photo-slot aspect-[4/3] bg-surface-container border border-tertiary/20 overflow-hidden relative flex items-center justify-center rounded-sm">
+                        <img class="w-full h-full object-cover hidden" alt="Frame 1" />
+                        <div class="slot-placeholder flex flex-col items-center justify-center text-secondary gap-1">
+                            <span class="material-symbols-outlined text-2xl">filter_1</span>
+                            <span class="text-[10px] font-label-sm uppercase tracking-wider">Slot 1 (Landscape)</span>
+                        </div>
+                    </div>
+                    <!-- Slot 2 -->
+                    <div
+                        class="strip-photo-slot aspect-[4/3] bg-surface-container border border-tertiary/20 overflow-hidden relative flex items-center justify-center rounded-sm">
+                        <img class="w-full h-full object-cover hidden" alt="Frame 2" />
+                        <div class="slot-placeholder flex flex-col items-center justify-center text-secondary gap-1">
+                            <span class="material-symbols-outlined text-2xl">filter_2</span>
+                            <span class="text-[10px] font-label-sm uppercase tracking-wider">Slot 2 (Landscape)</span>
+                        </div>
+                    </div>
+                    <!-- Slot 3 -->
+                    <div
+                        class="strip-photo-slot aspect-[4/3] bg-surface-container border border-tertiary/20 overflow-hidden relative flex items-center justify-center rounded-sm">
+                        <img class="w-full h-full object-cover hidden" alt="Frame 3" />
+                        <div class="slot-placeholder flex flex-col items-center justify-center text-secondary gap-1">
+                            <span class="material-symbols-outlined text-2xl">filter_3</span>
+                            <span class="text-[10px] font-label-sm uppercase tracking-wider">Slot 3 (Landscape)</span>
+                        </div>
+                    </div>
+                    <!-- Slot 4 -->
+                    <div
+                        class="strip-photo-slot aspect-[4/3] bg-surface-container border border-tertiary/20 overflow-hidden relative flex items-center justify-center rounded-sm">
+                        <img class="w-full h-full object-cover hidden" alt="Frame 4" />
+                        <div class="slot-placeholder flex flex-col items-center justify-center text-secondary gap-1">
+                            <span class="material-symbols-outlined text-2xl">filter_4</span>
+                            <span class="text-[10px] font-label-sm uppercase tracking-wider">Slot 4 (Landscape)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Text on Strip -->
+                <div class="pt-2 text-center flex flex-col gap-1">
+                    <div class="strip-caption-text font-display-lg text-sm tracking-widest uppercase truncate px-1">
+                        Frame Kenangan</div>
+                    <div class="strip-date-text font-label-sm text-[10px] tracking-wider text-secondary opacity-75">03
+                        AUG 2026</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Interactive Editor Sidebar -->
+        <aside
+            class="w-full lg:w-80 bg-surface-container-low dark:bg-surface-container-high rounded-xl border border-outline-variant p-6 flex flex-col gap-6 shrink-0 object-shadow">
+            <div class="text-center pb-3 border-b border-outline-variant">
+                <h3 class="font-headline-lg text-xl text-primary">Frame Editor</h3>
+                <p class="text-xs text-secondary">Customize styles, colors & layout</p>
+            </div>
+
+            <!-- Editor Options List -->
+            <div class="flex flex-col gap-6">
+
+                <!-- 1. Caption & Date Input -->
+                <div class="flex flex-col gap-2">
+                    <label
+                        class="font-label-sm text-xs uppercase tracking-wider text-primary font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base">edit_note</span>
+                        <span>Custom Caption</span>
+                    </label>
+                    <input id="strip-caption-input" type="text" value="Frame Kenangan"
+                        class="w-full bg-surface border border-outline-variant rounded px-3 py-2 text-xs font-label-sm text-primary focus:outline-none focus:border-primary"
+                        placeholder="Enter caption text..." />
+                </div>
+
+                <!-- 2. Color Palette -->
+                <div class="flex flex-col gap-2">
+                    <label
+                        class="font-label-sm text-xs uppercase tracking-wider text-primary font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base">palette</span>
+                        <span>Frame Color</span>
+                    </label>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button data-color="#ffffff" data-text-color="#181512"
+                            class="w-8 h-8 rounded-full bg-white border-2 border-outline-variant shadow-xs transition-transform transform hover:scale-110 active:scale-95"
+                            title="Classic White"></button>
+                        <button data-color="#181512" data-text-color="#ffffff"
+                            class="w-8 h-8 rounded-full bg-[#181512] shadow-xs transition-transform transform hover:scale-110 active:scale-95"
+                            title="Matte Charcoal"></button>
+                        <button data-color="#e5c9c5" data-text-color="#3e1b18"
+                            class="w-8 h-8 rounded-full bg-[#e5c9c5] shadow-xs transition-transform transform hover:scale-110 active:scale-95"
+                            title="Blush Pink"></button>
+                        <button data-color="#8a9a86" data-text-color="#192b16"
+                            class="w-8 h-8 rounded-full bg-[#8a9a86] shadow-xs transition-transform transform hover:scale-110 active:scale-95"
+                            title="Sage Green"></button>
+                        <button data-color="#3e3025" data-text-color="#f5e6d3"
+                            class="w-8 h-8 rounded-full bg-[#3e3025] shadow-xs transition-transform transform hover:scale-110 active:scale-95"
+                            title="Vintage Oak"></button>
+                        <input type="color" id="custom-frame-color"
+                            class="w-8 h-8 rounded-full border-none cursor-pointer bg-transparent"
+                            title="Custom Picker" />
+                    </div>
+                </div>
+
+                <!-- 3. Border Architecture -->
+                <div class="flex flex-col gap-2">
+                    <label
+                        class="font-label-sm text-xs uppercase tracking-wider text-primary font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base">border_style</span>
+                        <span>Border Style</span>
+                    </label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button data-border="hairline"
+                            class="text-xs py-2 px-2 border border-primary font-bold text-primary rounded text-center transition-colors">Hairline</button>
+                        <button data-border="classic"
+                            class="text-xs py-2 px-2 border border-outline-variant text-secondary hover:text-primary rounded text-center transition-colors">Classic</button>
+                        <button data-border="polaroid"
+                            class="text-xs py-2 px-2 border border-outline-variant text-secondary hover:text-primary rounded text-center transition-colors">Polaroid</button>
+                    </div>
+                </div>
+
+                <!-- 4. Layout Selector -->
+                <div class="flex flex-col gap-2">
+                    <label
+                        class="font-label-sm text-xs uppercase tracking-wider text-primary font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base">grid_view</span>
+                        <span>Strip Layout</span>
+                    </label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div data-layout="4x1"
+                            class="border-2 border-primary rounded p-2 flex flex-col items-center gap-1 cursor-pointer bg-surface transition-all">
+                            <div
+                                class="w-6 h-12 bg-surface-container border border-outline-variant flex flex-col gap-0.5 p-0.5">
+                                <div class="flex-1 bg-primary/20"></div>
+                                <div class="flex-1 bg-primary/20"></div>
+                                <div class="flex-1 bg-primary/20"></div>
+                                <div class="flex-1 bg-primary/20"></div>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase">4x1 Strip</span>
+                        </div>
+                        <div data-layout="2x2"
+                            class="border border-outline-variant rounded p-2 flex flex-col items-center gap-1 cursor-pointer bg-surface opacity-60 hover:opacity-100 transition-all">
+                            <div
+                                class="w-10 h-10 bg-surface-container border border-outline-variant grid grid-cols-2 gap-0.5 p-0.5">
+                                <div class="bg-primary/20"></div>
+                                <div class="bg-primary/20"></div>
+                                <div class="bg-primary/20"></div>
+                                <div class="bg-primary/20"></div>
+                            </div>
+                            <span class="text-[10px] uppercase">2x2 Grid</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Filters -->
+                <div class="flex flex-col gap-2">
+                    <label
+                        class="font-label-sm text-xs uppercase tracking-wider text-primary font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base">auto_fix_high</span>
+                        <span>Photo Grading</span>
+                    </label>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button data-filter="normal"
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-primary text-on-primary transition-colors cursor-pointer">Normal</button>
+                        <button data-filter="monochrome"
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Monochrome</button>
+                        <button data-filter="noir"
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Noir B&W</button>
+                        <button data-filter="warm"
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Warm Film</button>
+                        <button data-filter="vintage"
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Vintage</button>
+                        <button data-filter="soft"
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Soft Glow</button>
+                        <button data-filter="cool"
+                            class="px-3 py-1.5 rounded-full text-xs font-label-sm uppercase bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Cool Teal</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Buttons -->
+            <div class="pt-4 border-t border-outline-variant flex flex-col gap-3 mt-auto">
+                <button id="download-btn"
+                    class="w-full bg-primary text-on-primary py-3.5 px-4 rounded font-label-sm text-xs uppercase tracking-widest hover:bg-tertiary transition-colors flex items-center justify-center gap-2 shadow-md">
+                    <span class="material-symbols-outlined text-lg">download</span>
+                    <span>Download PNG</span>
+                </button>
+                <button id="apply-btn"
+                    class="w-full bg-transparent text-primary border border-primary py-3 px-4 rounded font-label-sm text-xs uppercase tracking-widest hover:bg-surface-variant transition-colors">
+                    Apply Changes
+                </button>
+                <button id="print-btn"
+                    class="w-full bg-secondary-container text-on-secondary-container border border-outline-variant py-3 px-4 rounded font-label-sm text-xs uppercase tracking-widest hover:bg-tertiary hover:text-on-tertiary transition-colors flex items-center justify-center gap-2 shadow-sm">
+                    <span class="material-symbols-outlined text-lg">print</span>
+                    <span>Print / Cetak Frame</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Script Import -->
+    <script src="app.js"></script>
+</body>
+
+</html>

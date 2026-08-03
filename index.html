@@ -1,340 +1,290 @@
 <!DOCTYPE html>
-<html lang="id">
+
+<html class="light" lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prism 4-Cut Studio - Photo Booth Web Estetik</title>
-  <!-- Google Fonts: Outfit (modern sans) & Caveat (handwritten polaroid) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Custom Tailwind Config -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              DEFAULT: '#34908B',
-              50: '#eefaf9',
-              100: '#d5f2f0',
-              200: '#afe4e1',
-              300: '#7dcfc9',
-              400: '#34908B',
-              500: '#2b7874',
-              600: '#225f5c',
-              700: '#1b4b49',
-              800: '#163e3d',
-              900: '#113331',
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FrameKenangan | Timeless Memories</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Libre+Caslon+Text:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#faf9f6",
+                        "background": "#faf9f6",
+                        "secondary-fixed-dim": "#c9c6c2",
+                        "tertiary-fixed-dim": "#cbc6bd",
+                        "on-primary-fixed": "#1e1b18",
+                        "primary-fixed-dim": "#cdc5c0",
+                        "surface": "#faf9f6",
+                        "surface-container-low": "#f4f3f1",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#494640",
+                        "inverse-on-surface": "#f2f1ee",
+                        "tertiary": "#171610",
+                        "on-secondary-fixed-variant": "#474743",
+                        "on-background": "#1a1c1a",
+                        "on-tertiary-fixed": "#1d1b16",
+                        "surface-tint": "#635d5a",
+                        "on-secondary-container": "#656461",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary": "#5f5e5b",
+                        "surface-variant": "#e3e2e0",
+                        "surface-container": "#efeeeb",
+                        "secondary-fixed": "#e5e2dd",
+                        "on-secondary-fixed": "#1c1c19",
+                        "on-primary-container": "#96908b",
+                        "tertiary-container": "#2c2a24",
+                        "surface-container-highest": "#e3e2e0",
+                        "outline": "#7e756f",
+                        "on-primary-fixed-variant": "#4b4642",
+                        "outline-variant": "#cfc4bd",
+                        "surface-container-high": "#e9e8e5",
+                        "secondary-container": "#e5e2dd",
+                        "inverse-primary": "#cdc5c0",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2f312f",
+                        "on-surface-variant": "#4d4540",
+                        "on-tertiary-container": "#959189",
+                        "on-surface": "#1a1c1a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#e8e2d9",
+                        "surface-dim": "#dbdad7",
+                        "on-error": "#ffffff",
+                        "primary": "#181512",
+                        "primary-fixed": "#e9e1dc",
+                        "primary-container": "#2d2926",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Hanken Grotesk"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "headline-lg-mobile": ["Libre Caslon Text"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }]
+                    },
+                    "boxShadow": {
+                        "soft": "0 20px 40px -15px rgba(24, 21, 18, 0.1)"
+                    }
+                }
             }
-          },
-          fontFamily: {
-            sans: ['Outfit', 'sans-serif'],
-          },
-          animation: {
-            'blob': 'blob 10s infinite',
-            'flash': 'flash 0.5s ease-out forwards',
-            'pulse-glow': 'pulse-glow 2s infinite',
-          },
-          keyframes: {
-            blob: {
-              '0%': { transform: 'translate(0px, 0px) scale(1)' },
-              '33%': { transform: 'translate(25px, -30px) scale(1.05)' },
-              '66%': { transform: 'translate(-15px, 15px) scale(0.98)' },
-              '100%': { transform: 'translate(0px, 0px) scale(1)' },
-            },
-            flash: {
-              '0%': { opacity: '1' },
-              '100%': { opacity: '0' },
-            },
-            'pulse-glow': {
-              '0%, 100%': { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(52, 144, 139, 0.5)' },
-              '50%': { transform: 'scale(1.02)', boxShadow: '0 0 12px 4px rgba(52, 144, 139, 0.25)' },
-            }
-          }
         }
-      }
-    }
-  </script>
-  <!-- Link Custom External Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+    </script>
+    <style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+
+        .object-shadow {
+            box-shadow: 0 0 30px rgba(24, 21, 18, 0.1);
+        }
+
+        .photo-matte {
+            padding: 12px;
+        }
+    </style>
 </head>
-<body class="text-slate-700 min-h-screen flex flex-col justify-between selection:bg-brand/20 selection:text-brand-800 overflow-x-hidden relative">
 
-  <!-- Floating Animated Background Blobs -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-pink-100/50 rounded-full blur-[100px] animate-blob"></div>
-    <div class="absolute top-1/2 -right-40 w-[600px] h-[600px] bg-indigo-100/40 rounded-full blur-[120px] animate-blob" style="animation-delay: 3s;"></div>
-    <div class="absolute -bottom-40 left-1/3 w-[500px] h-[500px] bg-teal-50/50 rounded-full blur-[110px] animate-blob" style="animation-delay: 6s;"></div>
-  </div>
-
-  <!-- Header -->
-  <header class="w-full max-w-7xl mx-auto px-6 py-5 flex items-center justify-between border-b border-slate-100 relative z-10">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-teal-700 flex items-center justify-center shadow-lg shadow-brand/20">
-        <!-- Camera Icon -->
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      </div>
-      <div>
-        <h1 class="text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-slate-800 to-brand">
-          PRISM 4-CUT STUDIO
-        </h1>
-        <p class="text-[10px] text-slate-500 font-medium tracking-widest uppercase">Korean Photobooth Generator</p>
-      </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-brand animate-ping"></span>
-      <span class="text-xs text-slate-500 font-medium">BeautyPlus Style</span>
-    </div>
-  </header>
-
-  <!-- Main Content Area -->
-  <main class="flex-grow flex items-center justify-center px-4 py-8 relative z-10 w-full max-w-7xl mx-auto">
-    <div class="glass-card w-full rounded-3xl p-5 md:p-8 shadow-2xl shadow-slate-100 flex flex-col lg:flex-row gap-8 items-stretch justify-center">
-      
-      <!-- VIEWPORT PANEL (Left Side - Camera Preview or Final Strip) -->
-      <div class="flex-1 flex flex-col gap-4">
-        
-        <!-- Camera Viewer Layout (Visible when taking photos) -->
-        <div id="camera-workspace" class="w-full flex flex-col gap-5 max-w-2xl mx-auto">
-          
-          <!-- ABOVE PREVIEW: Title & Settings Menu -->
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50/80 border border-slate-200/60 rounded-2xl p-4 shadow-sm">
-            <div>
-              <h2 class="text-lg font-black text-slate-800 tracking-wide uppercase">AMBIL FOTO STRIP</h2>
-              <p class="text-[11px] text-slate-500 font-medium">Pose 4 kali untuk mengabadikan momen Anda.</p>
-            </div>
-            
-            <div class="flex flex-wrap items-center gap-2">
-              <!-- Camera selector -->
-              <div id="camera-select-container" class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1 shadow-sm">
-                <select id="camera-select" class="bg-transparent text-[11px] text-slate-700 font-bold focus:outline-none cursor-pointer max-w-[125px]">
-                  <option value="">Memuat Kamera...</option>
-                </select>
-              </div>
-              
-              <!-- Timer select -->
-              <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1 shadow-sm">
-                <span class="text-[9px] text-slate-500 font-bold uppercase">Timer:</span>
-                <select id="countdown-select" class="bg-transparent text-[11px] text-slate-700 font-bold focus:outline-none cursor-pointer">
-                  <option value="0">Off</option>
-                  <option value="3" selected>3 Detik</option>
-                  <option value="5">5 Detik</option>
-                </select>
-              </div>
-              
-              <!-- Mirror Toggle -->
-              <button id="mirror-btn" onclick="toggleMirror()" title="Balik Kamera (Mirror)" class="p-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-brand transition-colors duration-200 shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-                </svg>
-              </button>
-              
-              <!-- Sound Toggle -->
-              <button id="audio-btn" onclick="toggleAudio()" title="Aktifkan Suara" class="p-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-brand transition-colors duration-200 shadow-sm">
-                <svg id="audio-icon-on" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                </svg>
-                <svg id="audio-icon-off" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- MIDDLE PREVIEW: Viewport Container -->
-          <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100/50 border border-slate-200/50 viewport-shadow p-4 flex flex-col justify-between items-center">
-            
-            <!-- Top Status Bar -->
-            <div class="w-full flex justify-between items-center z-20">
-              <div class="flex items-center gap-2 bg-white/90 border border-slate-200/60 px-3.5 py-1.5 rounded-full backdrop-blur-md shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-                <span id="session-status" class="text-[10px] font-bold tracking-widest text-brand-500 uppercase">KAMERA SIAP</span>
-              </div>
-              <div id="pose-indicator" class="text-xs font-black tracking-widest text-slate-600 bg-white/90 border border-slate-200/60 px-3.5 py-1.5 rounded-full backdrop-blur-md shadow-sm">
-                POSE 1 DARI 4
-              </div>
-            </div>
-
-            <!-- 4:3 Live Video Card -->
-            <div id="video-card" class="relative w-full aspect-[4/3] bg-slate-950 rounded-xl overflow-hidden border border-slate-200/40 shadow-xl my-auto">
-              <video id="video" autoplay playsinline class="w-full h-full object-cover select-none pointer-events-none transition-all duration-300"></video>
-              <div id="frame-overlay" class="absolute inset-0 pointer-events-none select-none z-10"></div>
-              <div id="countdown" class="absolute inset-0 flex items-center justify-center text-white text-9xl font-black z-20 select-none opacity-0 scale-50 transition-all duration-200 hidden">3</div>
-              
-              <div id="camera-loading" class="absolute inset-0 bg-slate-950 flex flex-col justify-center items-center gap-4 z-25">
-                <div class="w-10 h-10 rounded-full border-4 border-brand/20 border-t-brand animate-spin"></div>
-                <p class="text-xs font-semibold text-brand-300 tracking-wider">Mengakses Kamera...</p>
-              </div>
-
-              <div id="camera-error" class="absolute inset-0 bg-slate-950 flex flex-col justify-center items-center p-6 text-center z-25 hidden">
-                <div class="w-14 h-14 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 mb-3 animate-bounce">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                  </svg>
-                </div>
-                <h3 class="text-sm font-bold text-white mb-1">Akses Kamera Gagal</h3>
-                <p id="error-message" class="text-[11px] text-slate-400 max-w-xs mb-4">Gagal membuka akses kamera pada perangkat.</p>
-                <button onclick="startCamera()" class="px-4 py-2 bg-brand hover:bg-brand-500 text-white rounded-xl font-bold transition-all duration-200 shadow-md text-xs">
-                  Coba Lagi
-                </button>
-              </div>
-
-              <div id="flash-effect" class="absolute inset-0 bg-white opacity-0 pointer-events-none z-30 hidden"></div>
-            </div>
-
-            <!-- Bottom Progress Slots trackers (4 Shots progress indicators) -->
-            <div class="w-full flex gap-3 z-20">
-              <div id="slot-0" class="slot-tracker aspect-[4/3] flex-1 bg-white/95 border border-brand rounded-xl overflow-hidden flex flex-col items-center justify-center text-brand relative transition-all duration-300 shadow-sm animate-active-slot">
-                <span class="text-xs font-black">1</span>
-                <span class="text-[8px] font-bold text-slate-500 mt-0.5 uppercase tracking-widest">Pose 1</span>
-              </div>
-              <div id="slot-1" class="slot-tracker aspect-[4/3] flex-1 bg-white/70 border border-slate-200/60 rounded-xl overflow-hidden flex flex-col items-center justify-center text-slate-400 relative transition-all duration-300 shadow-sm">
-                <span class="text-xs font-black">2</span>
-                <span class="text-[8px] font-bold text-slate-400 mt-0.5 uppercase tracking-widest">Pose 2</span>
-              </div>
-              <div id="slot-2" class="slot-tracker aspect-[4/3] flex-1 bg-white/70 border border-slate-200/60 rounded-xl overflow-hidden flex flex-col items-center justify-center text-slate-400 relative transition-all duration-300 shadow-sm">
-                <span class="text-xs font-black">3</span>
-                <span class="text-[8px] font-bold text-slate-400 mt-0.5 uppercase tracking-widest">Pose 3</span>
-              </div>
-              <div id="slot-3" class="slot-tracker aspect-[4/3] flex-1 bg-white/70 border border-slate-200/60 rounded-xl overflow-hidden flex flex-col items-center justify-center text-slate-400 relative transition-all duration-300 shadow-sm">
-                <span class="text-xs font-black">4</span>
-                <span class="text-[8px] font-bold text-slate-400 mt-0.5 uppercase tracking-widest">Pose 4</span>
-              </div>
-            </div>
-            
-          </div>
-
-          <!-- BELOW PREVIEW: Capture Action Button -->
-          <div class="w-full">
-            <button id="snap-btn" onclick="startCaptureFlow()" class="w-full py-4 bg-brand hover:bg-brand-600 active:scale-95 text-white font-extrabold tracking-widest text-base rounded-2xl transition-all duration-200 shadow-xl shadow-brand/20 flex items-center justify-center gap-3 select-none animate-pulse-glow">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              AMBIL FOTO STRIP (4 POSE)
+<body class="antialiased font-body-md text-body-md flex flex-col min-h-screen">
+    <!-- TopNavBar with Glassmorphism blur effect -->
+    <header
+        class="sticky top-0 z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-300">
+        <div
+            class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop w-full h-20 md:h-24">
+            <a class="font-headline-lg text-xl md:text-headline-lg tracking-tight text-primary" href="index.html">
+                FrameKenangan
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="font-label-sm text-label-sm uppercase tracking-widest text-primary dark:text-primary-fixed border-b border-primary pb-1 opacity-70 transition-opacity"
+                    href="index.html">
+                    Home
+                </a>
+                <a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300"
+                    href="gallery.html">
+                    Gallery
+                </a>
+                <a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300"
+                    href="about.html">
+                    About
+                </a>
+            </nav>
+            <a href="gallery.html"
+                class="font-label-sm text-label-sm uppercase tracking-widest bg-primary text-on-primary py-[14px] px-[28px] hover:bg-tertiary transition-colors duration-300 hidden md:inline-block rounded">
+                Capture Now
+            </a>
+            <button class="md:hidden text-primary p-2 focus:outline-none">
+                <span class="material-symbols-outlined text-3xl">menu</span>
             </button>
-          </div>
         </div>
-
-        <!-- Static Photo Strip Preview (Visible after taking 4 photos) -->
-        <div id="preview-workspace" class="w-full flex-col gap-4 hidden">
-          <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100/50 border border-slate-200/50 viewport-shadow p-3 flex justify-center items-center">
-            <div id="preview-container" class="h-full max-h-[520px] aspect-[1/3] border border-slate-200/80 rounded-xl shadow-2xl overflow-hidden bg-white">
-              <img id="preview-image" src="" alt="Photo Strip Preview" class="h-full w-full object-contain select-none" />
+    </header>
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative w-full min-h-[80vh] flex items-center justify-center pt-24 pb-32">
+            <div class="absolute inset-0 z-0">
+                <div class="bg-cover bg-center w-full h-full opacity-60" data-alt="A pristine modern photography studio"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBt2tXVQ9NYPKncOVyeF4oLd1fJPiYOxQD7G3GG5SUgvbXRBR6pR0FvrOLoNMYKxH_PHwToZQ8D6b03V_xHwHrfGqvadQnHoFOyVpcc5203MtCH17rDxiwzqL3g6llAAKWY7jA0u3odFih3U3TL3LgikkL6QQKr-zfNaCGnG5IA8ZTJ5udbAutm34N4J68_r6hm9Wo1wpq20VP9WcpeGCIAIulX5SuzH2HEv5KIRhfU4fIi9_RaLS0V')">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
             </div>
-          </div>
+            <div
+                class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full text-center flex flex-col items-center gap-8 mt-16">
+                <h1 class="font-display-lg text-[40px] md:text-display-lg text-primary max-w-3xl leading-tight">
+                    Timeless Memories, Minimalist Style
+                </h1>
+                <p class="font-body-md text-body-md text-secondary max-w-xl">
+                    Experience the art of curation. Capture your essence with our studio-grade tools designed for
+                    clarity, elegance, and intentionality.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                    <a href="gallery.html"
+                        class="font-label-sm text-label-sm uppercase tracking-widest bg-primary text-on-primary py-[16px] px-[32px] hover:bg-tertiary transition-colors duration-300 text-center">
+                        Capture Now
+                    </a>
+                    <a href="gallery.html?view=gallery"
+                        class="font-label-sm text-label-sm uppercase tracking-widest bg-transparent border border-primary text-primary py-[16px] px-[32px] hover:bg-surface-container-low transition-colors duration-300 text-center">
+                        View Gallery
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- Features Bento Grid -->
+        <section class="py-24 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full">
+            <div class="mb-16 text-center">
+                <h2
+                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
+                    Curated Experience</h2>
+                <p class="font-body-md text-body-md text-secondary mt-4">Intentional features for a flawless capture.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+                <!-- Instant Photo Strips -->
+                <div onclick="window.location.href='gallery.html?layout=4x1'"
+                    class="md:col-span-8 bg-surface border border-surface-variant object-shadow p-photo-matte flex flex-col cursor-pointer transition-transform hover:-translate-y-1">
+                    <div
+                        class="relative w-full h-80 bg-surface-container-low mb-6 overflow-hidden flex items-center justify-center group">
+                        <div class="bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-105"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQ87RwV77_Ev_e5CveLprI5J1Kcm6Vt4Oq97BcApGOqq2fT1m17bgV11HDtFkyDBkVsHbvwnPoAlwJjKSfXOGzKWGhROEXCtCbwrqmGW3QR3BM0PQhe0w9eEiXQDC5EvTJbdxdpIzqYLEMuYl8cyfcyJXVBBorAMMj-p9Vl4h4kIKOElaULTdi4bVlINdwtRCMWXy3NSEprxJ1kERQv4p6nthCLlzYdsVUs-6gjZpbnxL7fSbY3ODF')">
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2">Instant Photo
+                            Strips</h3>
+                        <p class="font-body-md text-body-md text-secondary">Classic format, modern clarity. Capture
+                            sequences that tell a story with a single click, instantly processed and beautifully
+                            arranged.</p>
+                    </div>
+                </div>
+                <!-- Customizable Frames -->
+                <div onclick="window.location.href='gallery.html?tab=border'"
+                    class="md:col-span-4 bg-surface border border-surface-variant object-shadow p-photo-matte flex flex-col cursor-pointer transition-transform hover:-translate-y-1">
+                    <div class="relative w-full h-48 bg-surface-container-low mb-6 overflow-hidden group">
+                        <div class="bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-105"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1sNNDbBeiEre_nalL57wx19Hcl6vh49A3Wm3svp9I9vhzPfYT1rlNagI_TdPNbC78yhCQxGW87F5uYuFrKWPHVn3AP8NQdylVJGS5E9TY5850rbSXrCo90dbjkgus8wrG31ZoJzSN7lIVCKrFh7bzwqnj9RpzWTwfzAEFmJb55W38YllG9ADkZfeV3I3bdW_6OAd8Wmm-VKmJm-CtYvOCC6FymoYgDRzvo726OJdlyIqDJ2OCVv6p')">
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 flex-grow flex flex-col justify-center">
+                        <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2">Customizable
+                            Frames</h3>
+                        <p class="font-body-md text-body-md text-secondary">Elevate your captures with elegant digital
+                            matting. Choose from a selection of subtle borders and ratios designed to highlight your
+                            subject.</p>
+                    </div>
+                </div>
+                <!-- Professional Filters -->
+                <div onclick="window.location.href='gallery.html?filter=noir'"
+                    class="md:col-span-12 bg-surface border border-surface-variant object-shadow p-photo-matte flex flex-col md:flex-row gap-8 items-center mt-8 cursor-pointer transition-transform hover:-translate-y-1">
+                    <div class="w-full md:w-1/2 relative h-64 bg-surface-container-low overflow-hidden group">
+                        <div class="bg-cover bg-center w-full h-full transition-transform duration-700 group-hover:scale-105"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB37YwIJd4rsnqu6gEK6zKRUgU5n5H3QCkbmFkUQOKPZNHfpbngWpFINrIZwyNwBCbE6OsihjhQ-0AKpwj2Cem_cRkvuZM73mqw4lzDQEBl4anheEwFofIR3xmaeACb3fRBo69EzzEM5lxJ6gyMCznTxzEIahMII4v1pYXgehvIRUifGpdqYz1G4QgROEvMw-T9eP5dz17pPFUJenmiKaRBOOEvrNTkbgLbwAlDcDG5Bd4xenqUJZLe')">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 px-4 py-8">
+                        <h3
+                            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">
+                            Professional Filters</h3>
+                        <p class="font-body-md text-body-md text-secondary mb-8 max-w-lg">
+                            Move beyond basic presets. Our proprietary color grades emulate classic film stocks and
+                            premium studio lighting, ensuring every shot feels like an editorial masterpiece.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                onclick="event.stopPropagation(); window.location.href='gallery.html?filter=monochrome'"
+                                class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-sm text-label-sm uppercase tracking-widest cursor-pointer hover:bg-tertiary hover:text-on-tertiary transition-colors">Monochrome</span>
+                            <span onclick="event.stopPropagation(); window.location.href='gallery.html?filter=warm'"
+                                class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-sm text-label-sm uppercase tracking-widest cursor-pointer hover:bg-tertiary hover:text-on-tertiary transition-colors">Warm
+                                Film</span>
+                            <span onclick="event.stopPropagation(); window.location.href='gallery.html?filter=noir'"
+                                class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-sm text-label-sm uppercase tracking-widest cursor-pointer hover:bg-tertiary hover:text-on-tertiary transition-colors">Studio
+                                Key</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-surface-bright dark:bg-surface-dim border-t border-surface-variant dark:border-outline-variant w-full py-16">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop w-full gap-8">
+            <a href="index.html" class="font-headline-lg text-xl md:text-headline-lg tracking-tight text-primary">
+                FrameKenangan
+            </a>
+            <nav class="flex flex-col md:flex-row items-center gap-6">
+                <a class="font-label-sm text-label-sm text-secondary-container dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors"
+                    href="about.html">
+                    Privacy & Terms
+                </a>
+                <a class="font-label-sm text-label-sm text-secondary-container dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors"
+                    href="about.html">
+                    Features
+                </a>
+                <a class="font-label-sm text-label-sm text-secondary-container dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors"
+                    href="gallery.html">
+                    Photobooth
+                </a>
+            </nav>
+            <div class="font-label-sm text-label-sm text-secondary">
+                © 2026 FRAMEKENANGAN. ALL RIGHTS RESERVED.
+            </div>
         </div>
-      </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
 
-      <!-- CONTROLS PANEL (Right Side - Only visible during kustomisasi preview stage) -->
-      <div id="customizer-controls-panel" class="w-full lg:w-[420px] flex flex-col gap-6 min-h-[500px] justify-between hidden">
-        <div class="flex flex-col gap-5">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-800 tracking-wide uppercase">KUSTOMISASI STRIP FOTO</h2>
-            <p class="text-xs text-slate-500">Pilih warna bingkai, desain frame overlay, dan tambahkan caption teks Anda.</p>
-          </div>
-
-          <!-- 1. FRAME COLOR SELECTION -->
-          <div class="flex flex-col gap-2">
-            <span class="text-xs font-bold text-slate-500 tracking-wider uppercase">Pilih Warna Bingkai (Frame Color)</span>
-            <div class="flex flex-wrap gap-2.5 bg-slate-50/50 border border-slate-200/60 rounded-xl p-3 justify-between">
-              <!-- Classic White -->
-              <button onclick="selectFrameColor('white')" class="selection-card color-btn w-9 h-9 rounded-full bg-[#faf9f6] border-2 border-slate-200 hover:scale-105 active:scale-95 transition-all focus:outline-none relative shadow-sm" id="btn-color-white" title="Putih Klasik">
-                <div class="absolute inset-0.5 rounded-full border border-black/10"></div>
-              </button>
-              <!-- Midnight Black -->
-              <button onclick="selectFrameColor('black')" class="selection-card color-btn w-9 h-9 rounded-full bg-[#121214] border-2 border-transparent hover:scale-105 active:scale-95 transition-all focus:outline-none shadow-sm" id="btn-color-black" title="Hitam Malam"></button>
-              <!-- Soft Sage Green -->
-              <button onclick="selectFrameColor('sage')" class="selection-card color-btn w-9 h-9 rounded-full bg-[#B1D3B9] border-2 border-transparent hover:scale-105 active:scale-95 transition-all focus:outline-none shadow-sm" id="btn-color-sage" title="Mint Sage"></button>
-              <!-- Pastel Pink -->
-              <button onclick="selectFrameColor('pink')" class="selection-card color-btn w-9 h-9 rounded-full bg-[#ffd3e8] border-2 border-transparent hover:scale-105 active:scale-95 transition-all focus:outline-none shadow-sm" id="btn-color-pink" title="Pink Pastel"></button>
-              <!-- Pastel Blue -->
-              <button onclick="selectFrameColor('blue')" class="selection-card color-btn w-9 h-9 rounded-full bg-[#d0efff] border-2 border-transparent hover:scale-105 active:scale-95 transition-all focus:outline-none shadow-sm" id="btn-color-blue" title="Biru Pastel"></button>
-              <!-- Lavender -->
-              <button onclick="selectFrameColor('purple')" class="selection-card color-btn w-9 h-9 rounded-full bg-[#ebd5ff] border-2 border-transparent hover:scale-105 active:scale-95 transition-all focus:outline-none shadow-sm" id="btn-color-purple" title="Lavender"></button>
-              <!-- Hijau Teal -->
-              <button onclick="selectFrameColor('teal')" class="selection-card color-btn w-9 h-9 rounded-full bg-[#1e4d4a] border-2 border-transparent hover:scale-105 active:scale-95 transition-all focus:outline-none shadow-sm" id="btn-color-teal" title="Brand Teal"></button>
-            </div>
-          </div>
-
-          <!-- 2. FRAME OVERLAY DESIGN SELECTION -->
-          <div class="flex flex-col gap-2">
-            <span class="text-xs font-bold text-slate-500 tracking-wider uppercase">Pilih Desain Frame</span>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-              <button onclick="selectFrame('none')" class="selection-card frame-card flex flex-col items-center justify-center p-2 rounded-xl bg-white border border-slate-200/60 hover:border-brand/40 transition-all focus:outline-none shadow-sm" id="btn-frame-none">
-                <div class="w-6 h-8 border border-dashed border-slate-300 rounded mb-1 flex items-center justify-center text-[10px] font-bold text-slate-400">X</div>
-                <span class="text-[9px] font-bold text-slate-700 text-center leading-none">Tanpa Desain</span>
-              </button>
-              <button onclick="selectFrame('polaroid')" class="selection-card frame-card flex flex-col items-center justify-center p-2 rounded-xl bg-white border border-slate-200/60 hover:border-brand/40 transition-all focus:outline-none shadow-sm" id="btn-frame-polaroid">
-                <div class="w-6 h-8 bg-white border border-slate-300 rounded shadow-sm mb-1 relative">
-                  <div class="absolute inset-1 bottom-3 bg-slate-200"></div>
-                </div>
-                <span class="text-[9px] font-bold text-slate-700 text-center leading-none">Classic Polaroid</span>
-              </button>
-              <button onclick="selectFrame('filmstrip')" class="selection-card frame-card flex flex-col items-center justify-center p-2 rounded-xl bg-white border border-slate-200/60 hover:border-brand/40 transition-all focus:outline-none shadow-sm" id="btn-frame-filmstrip">
-                <div class="w-6 h-8 bg-[#0c0c0e] rounded shadow-sm mb-1 flex justify-between p-0.5">
-                  <div class="w-0.5 h-full bg-white/40 border-r border-dashed border-white/10"></div>
-                  <div class="flex-grow h-full bg-slate-800 mx-0.5"></div>
-                  <div class="w-0.5 h-full bg-white/40 border-l border-dashed border-white/10"></div>
-                </div>
-                <span class="text-[9px] font-bold text-slate-700 text-center leading-none">Vintage Film</span>
-              </button>
-              <button onclick="selectFrame('cyberpunk')" class="selection-card frame-card flex flex-col items-center justify-center p-2 rounded-xl bg-white border border-slate-200/60 hover:border-brand/40 transition-all focus:outline-none shadow-sm" id="btn-frame-cyberpunk">
-                <div class="w-6 h-8 border border-cyan-400 rounded mb-1 relative flex items-center justify-center">
-                  <div class="w-1.5 h-1.5 bg-cyan-400 rounded-full"></div>
-                </div>
-                <span class="text-[9px] font-bold text-slate-700 text-center leading-none">Cyber Grid</span>
-              </button>
-              <button onclick="selectFrame('floral')" class="selection-card frame-card flex flex-col items-center justify-center p-2 rounded-xl bg-white border border-slate-200/60 hover:border-brand/40 transition-all focus:outline-none shadow-sm" id="btn-frame-floral">
-                <div class="w-6 h-8 border border-[#d4af37] rounded mb-1 relative flex items-center justify-center">
-                  <div class="absolute inset-0.5 border border-dashed border-[#d4af37]/60"></div>
-                </div>
-                <span class="text-[9px] font-bold text-slate-700 text-center leading-none">Floral Gold</span>
-              </button>
-              <button onclick="selectFrame('y2k')" class="selection-card frame-card flex flex-col items-center justify-center p-2 rounded-xl bg-white border border-slate-200/60 hover:border-brand/40 transition-all focus:outline-none shadow-sm" id="btn-frame-y2k">
-                <div class="w-6 h-8 border-2 border-pink-300 rounded mb-1 relative flex items-center justify-center">
-                  <span class="text-[10px] text-pink-400">★</span>
-                </div>
-                <span class="text-[9px] font-bold text-slate-700 text-center leading-none">Y2K Sparkle</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 3. CAPTION INPUT -->
-          <div id="caption-container" class="flex flex-col gap-1.5 hidden">
-            <div class="flex justify-between items-center">
-              <label for="caption-input" class="text-xs font-bold text-slate-500 tracking-wider uppercase">Tulis Caption</label>
-              <span id="char-counter" class="text-[10px] text-slate-400 font-bold">0 / 24</span>
-            </div>
-            <input type="text" id="caption-input" maxlength="24" placeholder="Tulis sesuatu..." class="w-full text-sm bg-white border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand text-slate-800 transition-colors placeholder:text-slate-400 shadow-sm">
-            <p class="text-[10px] text-slate-400">Caption dicetak di bagian bawah bingkai (Polaroid/Floral/Y2K).</p>
-          </div>
-        </div>
-
-        <!-- Download & Retake Buttons -->
-        <div class="mt-auto flex gap-3">
-          <button onclick="retakePhoto()" class="flex-1 py-4 bg-slate-100 border border-slate-200 hover:bg-slate-200 active:scale-95 text-slate-600 hover:text-slate-800 font-bold tracking-wider text-sm rounded-2xl transition-all duration-200 flex items-center justify-center gap-2 select-none shadow-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.2" />
-            </svg>
-            Ulangi
-          </button>
-          <a id="download-btn" href="#" class="flex-1 py-4 bg-gradient-to-r from-brand to-teal-600 hover:brightness-105 active:scale-95 text-white font-extrabold tracking-wider text-sm rounded-2xl transition-all duration-200 flex items-center justify-center gap-2 select-none shadow-lg shadow-brand/20">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Simpan Foto
-          </a>
-        </div>
-      </div>
-      
-    </div>
-  </main>
-...
+</html>
